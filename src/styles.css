@@ -244,3 +244,25 @@ dialog::backdrop {
 .student button {
   min-height: 44px;
 }
+
+.result-question {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.result-question table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+}
+.result-question th,
+.result-question td {
+  text-align: right;
+  padding: 0.45rem;
+  border-bottom: 1px solid #dae2db;
+}
+.result-question th:first-child {
+  text-align: left;
+}
+.result-question tbody th {
+  font-weight: 500;
+}

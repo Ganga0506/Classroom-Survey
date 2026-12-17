@@ -34,6 +34,11 @@ const problems: Record<string, string> = {
   SURVEY_ARCHIVED:
     "Archived surveys cannot be activated. Duplicate the survey to start a draft.",
 };
+function dayAfter(date: string) {
+  const day = new Date(date + "T00:00:00");
+  day.setDate(day.getDate() + 1);
+  return day;
+}
 function label(s: Survey) {
   return s.title.trim() || "Untitled survey";
 }
@@ -111,6 +116,8 @@ export function Dashboard() {
   const [loadError, setLoadError] = useState(false);
   const [refresh, setRefresh] = useState(0);
   const [search, setSearch] = useState("");
+  const [from, setFrom] = useState("");
+  const [through, setThrough] = useState("");
   const [filter, setFilter] = useState("all");
   const [selection, setSelection] = useState<Selection | null>(null);
   const [busy, setBusy] = useState(false);
@@ -198,7 +205,9 @@ export function Dashboard() {
   const visible = surveys.filter(
     (s) =>
       (filter === "all" || s.status === filter) &&
-      label(s).toLowerCase().includes(search.trim().toLowerCase()),
+      label(s).toLowerCase().includes(search.trim().toLowerCase()) &&
+      (!from || new Date(s.created_at) >= new Date(from + "T00:00:00")) &&
+      (!through || new Date(s.created_at) < dayAfter(through)),
   );
   return (
     <main>
@@ -237,6 +246,24 @@ export function Dashboard() {
               </option>
             ))}
           </select>
+        </label>
+        <label>
+          Created from
+          <input
+            type="date"
+            value={from}
+            max={through || undefined}
+            onChange={(e) => setFrom(e.target.value)}
+          />
+        </label>
+        <label>
+          Created through
+          <input
+            type="date"
+            value={through}
+            min={from || undefined}
+            onChange={(e) => setThrough(e.target.value)}
+          />
         </label>
         <Link className="primary" to="/surveys/new">
           New survey

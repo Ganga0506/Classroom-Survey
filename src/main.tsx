@@ -20,15 +20,7 @@ const editorPage = (
   </Suspense>
 );
 
-function Placeholder({ title }: { title: string }) {
-  return (
-    <main>
-      <Link to="/dashboard">Back to dashboard</Link>
-      <h1>{title}</h1>
-      <p>This page is a placeholder for a later phase.</p>
-    </main>
-  );
-}
+const Results = lazy(() => import("./pages/Results"));
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
@@ -73,7 +65,11 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/surveys/:id/edit" element={editorPage} />
             <Route
               path="/surveys/:id/results"
-              element={<Placeholder title="Survey results" />}
+              element={
+                <Suspense fallback={<main>Loading results…</main>}>
+                  <Results />
+                </Suspense>
+              }
             />
           </Route>
           <Route
