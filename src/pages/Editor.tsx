@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { browserId } from "../lib/participation";
 import { supabase } from "../lib/supabase";
 
 type Choice = { id: string; text: string };
@@ -23,7 +24,7 @@ const blank: Survey = {
   updated_at: null,
   answered: false,
 };
-const choice = (text = ""): Choice => ({ id: crypto.randomUUID(), text });
+const choice = (text = ""): Choice => ({ id: browserId(), text });
 function moved<T>(items: T[], index: number, delta: number) {
   const copy = [...items];
   [copy[index], copy[index + delta]] = [copy[index + delta], copy[index]];
@@ -82,7 +83,7 @@ export default function Editor() {
 }
 function EditorForm({ existingId }: { existingId?: string }) {
   const navigate = useNavigate();
-  const [id] = useState(() => existingId ?? crypto.randomUUID());
+  const [id] = useState(() => existingId ?? browserId());
   const [survey, setSurvey] = useState<Survey>(blank);
   const [loading, setLoading] = useState(!!existingId);
   const [loadError, setLoadError] = useState(false);
@@ -246,6 +247,11 @@ function EditorForm({ existingId }: { existingId?: string }) {
       <h1>{existingId ? "Edit survey" : "New survey"}</h1>
       {existingId && (
         <p className={`badge ${survey.status}`}>{survey.status}</p>
+      )}
+      {survey.status === "active" && (
+        <p>
+          <Link to={`/surveys/${id}/present`}>Present survey</Link>
+        </p>
       )}
       {contentLocked && (
         <aside className="panel">

@@ -288,6 +288,9 @@ export function Dashboard() {
                   {s.status !== "active" && s.status !== "archived" && (
                     <Link to={`/surveys/${s.id}/edit`}>Edit</Link>
                   )}
+                  {s.status === "active" && (
+                    <Link to={`/surveys/${s.id}/present`}>Present survey</Link>
+                  )}
                   <Link to={`/surveys/${s.id}/results`}>View results</Link>
                   {actions
                     .filter(

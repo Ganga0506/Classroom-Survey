@@ -188,3 +188,59 @@ dialog::backdrop {
   opacity: 0.65;
   cursor: default;
 }
+
+.presentation {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+}
+.presentation h1,
+.student h1 {
+  overflow-wrap: anywhere;
+}
+.presentation h1 {
+  margin: 0;
+}
+.join-code {
+  width: min(90vw, 55vh, 38rem);
+  height: auto;
+}
+.join-url {
+  font-size: clamp(1.1rem, 3vw, 2rem);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.count {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.student {
+  max-width: 42rem;
+  overflow-wrap: anywhere;
+}
+.student form {
+  margin-top: 1.6rem;
+}
+.student legend {
+  padding: 0 0.35rem;
+  font-weight: 650;
+}
+.student fieldset {
+  min-width: 0;
+}
+.student .option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.4rem 0;
+  cursor: pointer;
+}
+.student input {
+  accent-color: #125e52;
+  flex-shrink: 0;
+}
+.student button {
+  min-height: 44px;
+}

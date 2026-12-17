@@ -14,3 +14,9 @@ function isPublicKey(value: string | undefined) {
 }
 
 export const supabase = url && isPublicKey(key) ? createClient(url, key) : null;
+
+// Public routes always use the project's public key, including on an instructor's device.
+export const studentClient =
+  url && isPublicKey(key)
+    ? createClient(url, key, { accessToken: async () => null })
+    : null;
