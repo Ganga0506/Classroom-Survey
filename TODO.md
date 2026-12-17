@@ -46,8 +46,8 @@ The project owner ran both migrations and the rollback test in hosted Supabase a
 
 # Phase 3 — Instructor Authentication
 
-- [ ] Create the instructor login page.
-- [ ] Connect login to Supabase Auth.
+- [x] Create the instructor login page.
+- [x] Connect login to Supabase Auth.
 - [ ] Add logout.
 - [ ] Create an authentication context/provider.
 - [ ] Create a protected-route component.
@@ -58,7 +58,7 @@ The project owner ran both migrations and the rollback test in hosted Supabase a
 
 # Phase 4 — Instructor Dashboard
 
-- [ ] Create the dashboard layout.
+- [x] Create the dashboard layout.
 - [ ] Load surveys from Supabase.
 - [ ] Display survey title, status, and creation date.
 - [ ] Add status badges for Draft, Active, Closed, and Archived.
@@ -77,21 +77,21 @@ The project owner ran both migrations and the rollback test in hosted Supabase a
 
 # Phase 5 — Survey Editor
 
-- [ ] Create a survey editor page.
-- [ ] Add survey title field.
-- [ ] Add optional description field.
-- [ ] Add questions dynamically.
-- [ ] Support Multiple Choice questions.
-- [ ] Support True / False questions.
-- [ ] Add answer choices dynamically.
-- [ ] Reorder questions.
-- [ ] Reorder choices.
-- [ ] Delete questions.
-- [ ] Delete choices.
-- [ ] Validate required fields.
-- [ ] Save a survey as Draft.
-- [ ] Load an existing survey for editing.
-- [ ] Prevent editing an active survey unless it is first closed.
+- [x] Create a survey editor page.
+- [x] Add survey title field.
+- [x] Add optional description field.
+- [x] Add questions dynamically.
+- [x] Support Multiple Choice questions.
+- [x] Support True / False questions.
+- [x] Add answer choices dynamically.
+- [x] Reorder questions.
+- [x] Reorder choices.
+- [x] Delete questions.
+- [x] Delete choices.
+- [x] Validate required fields.
+- [x] Save a survey as Draft.
+- [x] Load an existing survey for editing.
+- [x] Prevent editing an active survey unless it is first closed.
 
 ---
 

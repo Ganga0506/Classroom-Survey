@@ -11,6 +11,13 @@ const Dashboard = lazy(() =>
   import("./pages/Dashboard").then(({ Dashboard }) => ({ default: Dashboard })),
 );
 
+const Editor = lazy(() => import("./pages/Editor"));
+const editorPage = (
+  <Suspense fallback={<main role="status">Loading editor…</main>}>
+    <Editor />
+  </Suspense>
+);
+
 function Placeholder({ title }: { title: string }) {
   return (
     <main>
@@ -38,14 +45,8 @@ createRoot(document.getElementById("root")!).render(
                 </Suspense>
               }
             />
-            <Route
-              path="/surveys/new"
-              element={<Placeholder title="New survey" />}
-            />
-            <Route
-              path="/surveys/:id/edit"
-              element={<Placeholder title="Edit survey" />}
-            />
+            <Route path="/surveys/new" element={editorPage} />
+            <Route path="/surveys/:id/edit" element={editorPage} />
             <Route
               path="/surveys/:id/results"
               element={<Placeholder title="Survey results" />}

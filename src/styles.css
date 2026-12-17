@@ -149,3 +149,42 @@ dialog::backdrop {
   outline: 3px solid #247eaf;
   outline-offset: 2px;
 }
+
+.editor {
+  max-width: 48rem;
+}
+.editor fieldset {
+  min-width: 0;
+}
+.editor > .badge,
+.editor aside,
+.editor legend {
+  margin-bottom: 1rem;
+}
+.editor textarea {
+  border: 1px solid #879e95;
+  background: white;
+  border-radius: 0.4rem;
+  padding: 0.6rem;
+  min-height: 5rem;
+}
+.editor [role="alert"] {
+  color: #912d26;
+  margin: 0.25rem 0;
+}
+.editor [aria-invalid="true"] {
+  border-color: #912d26;
+}
+.choice-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.choice-row label {
+  flex: 1 1 12rem;
+}
+.editor :disabled {
+  opacity: 0.65;
+  cursor: default;
+}

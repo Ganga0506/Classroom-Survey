@@ -22,7 +22,8 @@ Use a dedicated Supabase project. The migrations create new objects in its publi
 4. Open a third **New query**, paste the entire [dashboard migration](migrations/20261217000300_dashboard.sql), and click **Run**. If you already ran the first two migrations, start here.
 5. Open another **New query**. Copy the complete [database test](tests/database_phase.sql), paste, clear any selection, and click **Run**. If the editor highlights deletes, confirm the selected project and that the entire test ends in rollback followed by a result query. Run the full script together. It temporarily exercises activation, which can lock a previously active survey until rollback. Run it outside a live class.
 6. Expect one result row reading **PASS — database checks completed and fixtures rolled back**. On any error, stop at that file, record the first error and SQLSTATE, and run `ROLLBACK;` if the editor reports an aborted transaction. A successful migration is already committed and can be skipped on a retry of the next file.
-7. Report the migration outcomes, the test result (or first error), and whether the two Auth switches are off. The role tests exercise database access. The Dashboard checks verify account provisioning. [Supabase database overview](https://supabase.com/docs/guides/database/overview)
+7. Open a new query and run the full [survey editor migration](migrations/20261217000400_editor.sql) once. In a separate query run the full [editor rollback test](tests/editor_phase.sql). Expect **PASS — editor checks completed and fixtures rolled back**. If the dashboard migration is already applied, start at this step.
+8. Report the migration outcomes, the test result (or first error), and whether the two Auth switches are off. The role tests exercise database access. The Dashboard checks verify account provisioning. [Supabase database overview](https://supabase.com/docs/guides/database/overview)
 
 ## 4. Configure the local browser client
 
@@ -38,7 +39,7 @@ Use a dedicated Supabase project. The migrations create new objects in its publi
 
 ## Dashboard hand test on an empty project
 
-New Survey and Edit are placeholders in Phase 4. To exercise survey actions on an empty project, open **SQL Editor → New query** and run this optional fixture once. It creates one disposable draft and does not activate it.
+Use **New survey** to create a practice draft. Alternatively, open **SQL Editor → New query** and run this optional fixture once. It creates one disposable draft and does not activate it.
 
 ```sql
 with survey as (
