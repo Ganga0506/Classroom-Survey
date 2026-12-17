@@ -23,7 +23,7 @@ end $$;
 do $test$
 declare
   s uuid; copy_id uuid; q uuid; q2 uuid; c uuid; c2 uuid; spare uuid;
-  copy_q uuid; prior_time timestamptz; slug text; payload jsonb;
+  prior_time timestamptz; slug text; payload jsonb;
   arg jsonb; result jsonb; tbl text; statement text;
 begin
   foreach tbl in array array['surveys','questions','choices','responses','answers'] loop
@@ -115,14 +115,13 @@ begin
   perform pg_temp.expect_error('delete from public.responses where false','42501');
   perform pg_temp.expect_error('delete from public.answers where false','42501');
 
-  -- Copy content into a fresh draft, as the future Duplicate action will do.
-  insert into public.surveys(title) select 'Copy of '||title from public.surveys where id=s returning id into copy_id;
-  for copy_q in select id from public.questions where survey_id=s loop
-    insert into public.questions(survey_id,question_text,question_type,position)
-      select copy_id,question_text,question_type,position from public.questions where id=copy_q returning id into spare;
-    insert into public.choices(question_id,choice_text,position)
-      select spare,choice_text,position from public.choices where question_id=copy_q;
-  end loop;
+  copy_id := public.duplicate_survey(s);
+  perform pg_temp.check_true((select title='Copy of Database test' and status='draft' and public_slug is null
+    from public.surveys where id=copy_id),'fresh draft copy');
+  perform pg_temp.check_true((select count(*)=2 from public.questions where survey_id=copy_id),'questions copied');
+  perform pg_temp.check_true((select count(*)=4 from public.choices c join public.questions q on q.id=c.question_id
+    where q.survey_id=copy_id),'choices copied');
+  select id into spare from public.questions where survey_id=copy_id order by position limit 1;
   update public.questions set question_text='Editable copy' where survey_id=copy_id;
   update public.choices set choice_text='Edited' where question_id=spare;
   perform pg_temp.check_true(not exists (select from public.responses where survey_id=copy_id),'copy has no responses');
@@ -133,15 +132,19 @@ begin
     (select id from public.choices where question_id=question.id order by position limit 1)))
     into payload from public.questions question where survey_id=copy_id;
   perform public.submit_survey_response(copy_id,'test',payload);
-  delete from public.surveys where id=s;
+  perform pg_temp.expect_error(format('delete from public.surveys where id=%L',s),'42501');
+  perform pg_temp.expect_error(format('select public.delete_survey(%L,0)',s),'RESPONSE_COUNT_CHANGED');
+  perform public.delete_survey(s,1);
   perform pg_temp.check_true(not exists (select from public.questions where survey_id=s)
     and not exists (select from public.choices where question_id in (q,q2))
     and not exists (select from public.responses where survey_id=s)
     and not exists (select from public.answers where question_id in (q,q2)),'whole survey cascade');
-  -- Model the archived state as the migration owner until the archive UI exists.
-  reset role;
-  update public.surveys set status='archived' where id=copy_id returning public_slug into slug;
+  perform public.archive_survey(copy_id);
+  select public_slug into slug from public.surveys where id=copy_id;
   set local role anon;
+  perform pg_temp.expect_error(format('select public.duplicate_survey(%L)',copy_id),'42501');
+  perform pg_temp.expect_error(format('select public.archive_survey(%L)',copy_id),'42501');
+  perform pg_temp.expect_error(format('select public.delete_survey(%L,1)',copy_id),'42501');
   perform pg_temp.check_true(public.lookup_survey(slug)='{"status":"closed"}','archived status only');
   reset role;
 end $test$;

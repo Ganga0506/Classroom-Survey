@@ -1,15 +1,67 @@
-import { StrictMode } from "react";
+import { lazy, StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import { AuthProvider, ProtectedRoutes } from "./components/Auth";
 import { Home } from "./pages/Home";
+import { Login } from "./pages/Login";
+
 import "./styles.css";
 
+const Dashboard = lazy(() =>
+  import("./pages/Dashboard").then(({ Dashboard }) => ({ default: Dashboard })),
+);
+
+function Placeholder({ title }: { title: string }) {
+  return (
+    <main>
+      <Link to="/dashboard">Back to dashboard</Link>
+      <h1>{title}</h1>
+      <p>This page is a placeholder for a later phase.</p>
+    </main>
+  );
+}
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-      </Routes>
+      <AuthProvider>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route element={<ProtectedRoutes />}>
+            <Route
+              path="/dashboard"
+              element={
+                <Suspense
+                  fallback={<main role="status">Loading dashboard…</main>}
+                >
+                  <Dashboard />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/surveys/new"
+              element={<Placeholder title="New survey" />}
+            />
+            <Route
+              path="/surveys/:id/edit"
+              element={<Placeholder title="Edit survey" />}
+            />
+            <Route
+              path="/surveys/:id/results"
+              element={<Placeholder title="Survey results" />}
+            />
+          </Route>
+          <Route
+            path="*"
+            element={
+              <main>
+                <h1>Page not found</h1>
+                <Link to="/">Go home</Link>
+              </main>
+            }
+          />
+        </Routes>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 );

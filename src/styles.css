@@ -1,1 +1,151 @@
 @import "tailwindcss";
+
+:root {
+  color: #172e2b;
+  background: #f7f8f4;
+  font-family: system-ui, sans-serif;
+}
+main {
+  max-width: 68rem;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+.narrow {
+  max-width: 32rem;
+}
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 640;
+  letter-spacing: -0.04em;
+  margin: 0.45rem 0 1.4rem;
+}
+h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+header,
+.filters,
+.card-title,
+.actions,
+.account {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header {
+  justify-content: space-between;
+}
+.filters {
+  align-items: end;
+  margin: 1rem 0 1.5rem;
+}
+.filters label:first-child {
+  flex: 1 1 15rem;
+}
+a {
+  color: #075d54;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+button,
+.actions a,
+.primary {
+  border-radius: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  font: inherit;
+  line-height: 1.45;
+  cursor: pointer;
+}
+button,
+.actions a {
+  border: 1px solid #b6c4bf;
+  background: white;
+  color: #173f39;
+  text-decoration: none;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.primary,
+.danger {
+  color: white;
+  text-decoration: none;
+  border: 1px solid transparent;
+  background: #125e52;
+}
+.danger {
+  background: #9a3029;
+}
+.panel,
+dialog {
+  background: white;
+  border: 1px solid #d2dcd6;
+  border-radius: 0.75rem;
+  padding: 1.4rem;
+}
+.stack,
+.survey-list {
+  display: grid;
+  gap: 1rem;
+}
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 550;
+}
+input,
+select {
+  background: white;
+  border: 1px solid #879e95;
+  border-radius: 0.4rem;
+  padding: 0.6rem;
+  min-width: 0;
+  font: inherit;
+}
+.meta {
+  color: #435951;
+  margin: 0.4rem 0 1rem;
+}
+.badge {
+  text-transform: capitalize;
+  border-radius: 1rem;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.85rem;
+  background: #e7ecf0;
+}
+.active {
+  background: #caf1d7;
+  color: #154f35;
+}
+.closed {
+  background: #f4e5c9;
+  color: #654918;
+}
+.archived {
+  background: #ece6f2;
+  color: #59456c;
+}
+.notice,
+[role="alert"] {
+  margin: 1rem 0;
+}
+dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: min(32rem, 92vw);
+  color: inherit;
+}
+dialog p {
+  margin: 1rem 0;
+}
+dialog::backdrop {
+  background: #12292477;
+}
+:focus-visible {
+  outline: 3px solid #247eaf;
+  outline-offset: 2px;
+}
