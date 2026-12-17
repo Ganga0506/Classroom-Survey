@@ -25,3 +25,11 @@ npm warned that ESLint 9 was deprecated. I upgraded ESLint and its recommended c
 ## 6. Commit and push
 
 The request was to commit and push after the checks passed. The staged whitespace check passed. I committed the Phase 1 implementation and specs as f9bd78a and pushed main to origin. GitHub accepted the update from a4f00d8 to f9bd78a. The push completed on the first attempt.
+
+## 7. Database decisions and implementation
+
+The request resolved historical editing, token uniqueness, instructor access, activation completeness and required answers. I recorded the decisions in DECISIONS.md and added two transactional migrations for the five tables, database guards, role grants, RLS and four RPCs. Content edits and lifecycle operations coordinate on the survey row. Submissions share a row lock and use the per-survey token constraint. The public lookup returns only the closed status for a closed or archived link.
+
+## 8. Database verification and setup instructions
+
+The request called for SQL tests, Dashboard setup steps and a pause before checking database tasks. I wrote a rollback-only test that switches between the student and instructor database roles, checks success and failure paths, copies answered content to an editable draft and verifies whole-survey deletion. No standalone PostgreSQL CLI was available. I ran both migrations and the test using an embedded PostgreSQL runtime under ignored node_modules, with local roles representing Supabase. The test returned PASS and the follow-up count found zero surveys. The setup guide covers SQL Editor, signup restrictions, instructor provisioning and the two public browser-client settings. Hosted execution and Auth configuration await the user's results. TODO.md was left untouched.
