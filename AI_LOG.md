@@ -1,0 +1,23 @@
+# AI work log
+
+## 1. Specification review
+
+The request was to compare the database design with the four existing specifications before implementing Phase 1. I read all five files and inspected the working tree. DATABASE.md was the only new file. The route, retention, public lookup, CSV example and schema summaries needed reconciliation. The decisions and remaining implementation questions are recorded in DECISIONS.md.
+
+## 2. Decisions
+
+The request specified five decisions. I recorded each one with its database compatibility and documented remaining schema questions, including how closed-survey edits could destroy historical answers. This step produced documentation only.
+
+## 3. Roadmap audit
+
+The request was to clear unsupported checkmarks and record evidence for future checks. I compared the checklist with the documentation-only tree and the previously verified GitHub push. I cleared 122 unsupported checks and retained the push item. Phase 1 entries will be checked after verification.
+
+## 4. Phase 1 setup
+
+The request was to build the frontend foundation in the existing folder. I added the Vite and TypeScript configuration, Tailwind integration, a React Router home route, a basic landing page, ESLint, a formatting check and a blank Supabase environment template. Empty project directories have tracked placeholders. The instructor login control is disabled until Phase 3. I selected a project-local npm cache to keep dependency downloads in the working folder.
+
+## 5. Verification and checklist update
+
+The request was to verify Phase 1 before checking it off. npm installed the dependencies and `npm ls --depth=0` listed React, Vite, TypeScript, Tailwind, React Router, Supabase JS, Recharts and qrcode. I checked the directory inventory, blank template variables and Git ignore matches. I rendered Home with React's server renderer and asserted the heading and description. The built CSS contains the Tailwind border utility used on that page.
+
+npm warned that ESLint 9 was deprecated. I upgraded ESLint and its recommended configuration to version 10, formatted the new files, and ran `npm run lint`, `npm run format:check` and `npm run build`. All passed. The build type-checked the project and emitted HTML, CSS and JavaScript in dist. npm reported install-script notices for esbuild and fsevents. The checks passed without enabling additional scripts. I checked the 11 Phase 1 items based on these results.
