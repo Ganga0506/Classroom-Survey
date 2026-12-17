@@ -144,7 +144,11 @@ function EditorForm({ existingId }: { existingId?: string }) {
     if (busy || locked) return;
     if (activate) {
       setShowErrors(true);
-      if (Object.keys(validation(survey)).length) return;
+      const firstError = Object.keys(validation(survey))[0];
+      if (firstError) {
+        document.getElementById(`editor-${firstError}`)?.focus();
+        return;
+      }
       if (
         !window.confirm(
           "Activate this survey? Any other active survey will close.",
@@ -270,6 +274,7 @@ function EditorForm({ existingId }: { existingId?: string }) {
         <label>
           Survey title
           <input
+            id="editor-title"
             value={survey.title}
             onChange={(e) => change({ title: e.target.value })}
             aria-invalid={!!errors.title}
@@ -338,6 +343,7 @@ function EditorForm({ existingId }: { existingId?: string }) {
                   <label>
                     Choice {j + 1}
                     <input
+                      id={`editor-${c.id}`}
                       value={c.text}
                       aria-invalid={!!errors[c.id]}
                       onChange={(e) =>
@@ -378,9 +384,15 @@ function EditorForm({ existingId }: { existingId?: string }) {
                   </div>
                 </div>
               ))}
-              {errors[q.id] && <p role="alert">{errors[q.id]}</p>}
+              {errors[q.id] && (
+                <p id={`error-${q.id}`} role="alert">
+                  {errors[q.id]}
+                </p>
+              )}
               <div className="actions">
                 <button
+                  id={`editor-${q.id}`}
+                  aria-describedby={errors[q.id] ? `error-${q.id}` : undefined}
                   onClick={() =>
                     questionChange(q.id, { choices: [...q.choices, choice()] })
                   }
@@ -406,8 +418,14 @@ function EditorForm({ existingId }: { existingId?: string }) {
               </div>
             </section>
           ))}
-          {errors.questions && <p role="alert">{errors.questions}</p>}
+          {errors.questions && (
+            <p id="error-questions" role="alert">
+              {errors.questions}
+            </p>
+          )}
           <button
+            id="editor-questions"
+            aria-describedby={errors.questions ? "error-questions" : undefined}
             onClick={() =>
               change({
                 questions: [

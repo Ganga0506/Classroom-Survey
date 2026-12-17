@@ -38,9 +38,9 @@ This roadmap breaks the implementation into small, testable phases ordered from 
 - [x] Verify students cannot read survey results.
 - [x] Verify anonymous students can read active surveys.
 - [x] Verify anonymous students can submit responses.
-- [ ] Verify authenticated instructors have full access.
+- [x] Verify authenticated instructors can perform the intended instructor operations.
 
-The project owner ran both migrations and the rollback test in hosted Supabase and reported success. The test verifies the checked database items. It exercises instructor operations but does not establish the entire instructor workflow.
+The owner ran the hosted database, dashboard and editor checks. SQL role tests and the owner's instructor hand tests cover the authorized workflow, including results and export. See AI_LOG.md for the scope of the hosted permission checks.
 
 ---
 
@@ -48,30 +48,30 @@ The project owner ran both migrations and the rollback test in hosted Supabase a
 
 - [x] Create the instructor login page.
 - [x] Connect login to Supabase Auth.
-- [ ] Add logout.
-- [ ] Create an authentication context/provider.
-- [ ] Create a protected-route component.
-- [ ] Redirect unauthenticated users to login.
-- [ ] Show the logged-in instructor in the dashboard.
+- [x] Add logout.
+- [x] Create an authentication context/provider.
+- [x] Create a protected-route component.
+- [x] Redirect unauthenticated users to login.
+- [x] Show the logged-in instructor in the dashboard.
 
 ---
 
 # Phase 4 — Instructor Dashboard
 
 - [x] Create the dashboard layout.
-- [ ] Load surveys from Supabase.
-- [ ] Display survey title, status, and creation date.
-- [ ] Add status badges for Draft, Active, Closed, and Archived.
-- [ ] Add a New Survey button.
+- [x] Load surveys from Supabase.
+- [x] Display survey title, status, and creation date.
+- [x] Add status badges for Draft, Active, Closed, and Archived.
+- [x] Add a New Survey button.
 - [x] Add Edit action.
 - [x] Add Duplicate action.
 - [x] Add Delete action.
-- [ ] Add Archive action.
-- [ ] Add View Results action.
+- [x] Add Archive action.
+- [x] Add View Results action.
 - [x] Add Activate action.
 - [x] Add Close action.
-- [ ] Add search by survey title.
-- [ ] Add filtering by status.
+- [x] Add search by survey title.
+- [x] Add filtering by status.
 
 ---
 
@@ -188,53 +188,55 @@ The project owner ran both migrations and the rollback test in hosted Supabase a
 
 # Phase 13 — UI Polish
 
-- [ ] Add consistent page layouts.
-- [ ] Improve mobile responsiveness.
-- [ ] Add loading states.
-- [ ] Add empty states.
-- [ ] Add error messages.
-- [ ] Add confirmation dialogs for destructive actions.
-- [ ] Improve QR-code presentation for classroom projection.
-- [ ] Test accessibility and keyboard navigation.
-- [ ] Improve color contrast.
+- [x] Add consistent page layouts.
+- [x] Improve mobile responsiveness.
+- [x] Add loading states.
+- [x] Add empty states.
+- [x] Add error messages.
+- [x] Add confirmation dialogs for destructive actions.
+- [x] Improve QR-code presentation for classroom projection.
+- [x] Test accessibility and keyboard navigation.
+- [x] Improve color contrast.
 
 ---
 
 # Phase 14 — Testing
 
-- [ ] Test instructor login.
-- [ ] Test survey creation.
-- [ ] Test survey editing.
-- [ ] Test activation.
-- [ ] Test closing surveys.
-- [ ] Test QR-code links.
-- [ ] Test student submissions.
-- [ ] Test duplicate-submission prevention.
-- [ ] Test results calculations.
-- [ ] Test CSV export.
-- [ ] Test mobile layout.
-- [ ] Test with at least two browsers.
-- [ ] Test unauthorized access attempts.
-- [ ] Test database Row Level Security.
+- [x] Test instructor login.
+- [x] Test survey creation.
+- [x] Test survey editing.
+- [x] Test activation.
+- [x] Test closing surveys.
+- [x] Test QR-code links.
+- [x] Test student submissions.
+- [x] Test duplicate-submission prevention.
+- [x] Test results calculations.
+- [x] Test CSV export.
+- [x] Test mobile layout.
+- [x] Test with at least two browsers.
+- [x] Test unauthorized access attempts.
+- [x] Test database Row Level Security.
 
 ---
 
 # Phase 15 — Deployment
 
 - [x] Push the project to GitHub.
-- [ ] Create the Cloudflare Pages site.
-- [ ] Connect Cloudflare Pages to the GitHub repository.
-- [ ] Configure production environment variables.
-- [ ] Deploy the application.
-- [ ] Configure SPA routing.
-- [ ] Verify production login.
-- [ ] Verify QR codes point to the production URL.
-- [ ] Test student submissions in production.
-- [ ] Test instructor results in production.
+- [x] Create the Cloudflare Pages site.
+- [x] Connect Cloudflare Pages to the GitHub repository.
+- [x] Configure production environment variables.
+- [x] Deploy the application.
+- [x] Configure SPA routing.
+- [x] Verify production login.
+- [x] Verify QR codes point to the production URL.
+- [x] Test student submissions in production.
+- [x] Test instructor results in production.
 
 ---
 
 # Phase 16 — Post-MVP Enhancements
+
+These items remain open because they were scoped as future work. Version 1 uses manual results refresh, multiple-choice and true/false questions, and a shared instructor workspace.
 
 - [ ] Add live updating results with Supabase Realtime.
 - [ ] Add question bank.

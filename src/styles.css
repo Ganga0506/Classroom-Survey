@@ -60,7 +60,7 @@ button,
 }
 button,
 .actions a {
-  border: 1px solid #b6c4bf;
+  border: 1px solid #748279;
   background: white;
   color: #173f39;
   text-decoration: none;
@@ -99,7 +99,7 @@ label {
 input,
 select {
   background: white;
-  border: 1px solid #879e95;
+  border: 1px solid #748279;
   border-radius: 0.4rem;
   padding: 0.6rem;
   min-width: 0;
@@ -162,7 +162,7 @@ dialog::backdrop {
   margin-bottom: 1rem;
 }
 .editor textarea {
-  border: 1px solid #879e95;
+  border: 1px solid #748279;
   background: white;
   border-radius: 0.4rem;
   padding: 0.6rem;
