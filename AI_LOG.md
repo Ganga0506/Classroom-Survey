@@ -21,3 +21,7 @@ The request was to build the frontend foundation in the existing folder. I added
 The request was to verify Phase 1 before checking it off. npm installed the dependencies and `npm ls --depth=0` listed React, Vite, TypeScript, Tailwind, React Router, Supabase JS, Recharts and qrcode. I checked the directory inventory, blank template variables and Git ignore matches. I rendered Home with React's server renderer and asserted the heading and description. The built CSS contains the Tailwind border utility used on that page.
 
 npm warned that ESLint 9 was deprecated. I upgraded ESLint and its recommended configuration to version 10, formatted the new files, and ran `npm run lint`, `npm run format:check` and `npm run build`. All passed. The build type-checked the project and emitted HTML, CSS and JavaScript in dist. npm reported install-script notices for esbuild and fsevents. The checks passed without enabling additional scripts. I checked the 11 Phase 1 items based on these results.
+
+## 6. Commit and push
+
+The request was to commit and push after the checks passed. The staged whitespace check passed. I committed the Phase 1 implementation and specs as f9bd78a and pushed main to origin. GitHub accepted the update from a4f00d8 to f9bd78a. The push completed on the first attempt.
