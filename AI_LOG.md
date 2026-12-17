@@ -63,3 +63,9 @@ The owner reported that the hosted dashboard and editor migrations and both SQL 
 ## 15. Verification and Wi-Fi setup
 
 Lint, formatting and the production build passed after reordering the abort-signal and single-row query calls for the installed client. Both rollback SQL suites passed with zero remaining survey fixtures. Chrome on the Mac visited the Wi-Fi IP over plain HTTP in a 375-pixel student viewport with randomUUID unavailable. Synthetic instructor auth and a disposable PostgreSQL database exercised presentation, the readable student link, a 1024-pixel PNG download, count polling, required-answer validation, failed lookup and submit retries, submission confirmation, duplicate rejection after reload, closure and unknown slugs. A separate check verified the configured public base URL and slug encoding. These tests used no hosted student data. The physical phone test is pending. Vite is running on loopback and the Mac's Wi-Fi address.
+
+## 16. Remember confirmed student submissions
+
+The owner observed that reloading an active survey showed a blank form after a successful submission. A second submit already displayed “You have already submitted a response to this survey.” I added a localStorage receipt keyed by the survey ID. Only confirmed success and the RPC's duplicate response write the receipt. An active survey with a receipt now opens in the already-submitted state. Existing closed and missing survey messages keep their precedence.
+
+Chrome tests against a disposable PostgreSQL database verified that a failed request still allowed retry after reload, a success hid the form on reload without another submission, and a second survey stayed available. Removing just the receipt simulated a pre-update submission: the database rejected the retry, the response count stayed at one, and the duplicate message persisted on reload. Lint, formatting and the production build passed.

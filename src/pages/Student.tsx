@@ -1,7 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useParams } from "react-router-dom";
 import { studentClient } from "../lib/supabase";
-import { studentToken } from "../lib/participation";
+import {
+  hasSubmissionReceipt,
+  rememberSubmission,
+  studentToken,
+} from "../lib/participation";
 
 type Question = {
   id: string;
@@ -50,7 +54,13 @@ function StudentForm({ slug }: { slug: string }) {
           .rpc("lookup_survey", { p_slug: slug })
           .abortSignal(request.signal);
         if (error || !data) throw Error();
-        if (!request.signal.aborted) setState(data);
+        if (!request.signal.aborted) {
+          setState(
+            data.status === "active" && hasSubmissionReceipt(data.survey.id)
+              ? { status: "duplicate" }
+              : data,
+          );
+        }
       } catch {
         if (!request.signal.aborted) setState({ status: "network" });
       }
@@ -82,9 +92,10 @@ function StudentForm({ slug }: { slug: string }) {
           })),
         },
       );
-      if (error?.message === "DUPLICATE_RESPONSE")
+      if (error?.message === "DUPLICATE_RESPONSE") {
+        rememberSubmission(state.survey.id);
         setState({ status: "duplicate" });
-      else if (error?.message === "SURVEY_NOT_ACTIVE")
+      } else if (error?.message === "SURVEY_NOT_ACTIVE")
         setState({ status: "closed" });
       else if (
         error &&
@@ -98,7 +109,10 @@ function StudentForm({ slug }: { slug: string }) {
           "The questions have changed. Reload the survey and answer each question.",
         );
       else if (error || !data?.success) throw Error();
-      else setState({ status: "success" });
+      else {
+        rememberSubmission(state.survey.id);
+        setState({ status: "success" });
+      }
     } catch {
       setError(
         "Could not confirm your submission. Check your connection and submit again.",

@@ -25,6 +25,26 @@ export function studentToken() {
   return token;
 }
 
+function receiptKey(surveyId: string) {
+  return `classroom-survey.submitted.${surveyId}`;
+}
+
+export function hasSubmissionReceipt(surveyId: string) {
+  try {
+    return localStorage.getItem(receiptKey(surveyId)) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function rememberSubmission(surveyId: string) {
+  try {
+    localStorage.setItem(receiptKey(surveyId), "1");
+  } catch {
+    // Storage can be unavailable. Keep the server-confirmed outcome on screen.
+  }
+}
+
 export function studentUrl(slug: string) {
   const base =
     import.meta.env.VITE_PUBLIC_APP_URL?.trim() || window.location.origin;
